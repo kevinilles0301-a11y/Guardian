@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;" />
+<title>Guardian</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <nav class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <span>Guardian</span>
+      </div>
+      <button class="nav-btn active" data-view="scan">Scan</button>
+      <button class="nav-btn" data-view="quarantine">Quarantine</button>
+      <button class="nav-btn" data-view="settings">Settings</button>
+      <div class="sidebar-footer">v0.1.0</div>
+    </nav>
+
+    <main class="content">
+
+      <!-- SCAN VIEW -->
+      <section id="view-scan" class="view active">
+        <header class="view-header">
+          <h1>Scan</h1>
+          <p class="muted">Pick a folder to check it for known-malicious files.</p>
+        </header>
+
+        <div class="card picker">
+          <div class="picker-path" id="picked-path">No folder selected</div>
+          <div class="picker-actions">
+            <button id="btn-pick-folder" class="btn">Choose Folder…</button>
+            <button id="btn-start-scan" class="btn btn-primary" disabled>Start Scan</button>
+            <button id="btn-cancel-scan" class="btn btn-danger hidden">Cancel</button>
+          </div>
+        </div>
+
+        <div class="card progress-card hidden" id="progress-card">
+          <div class="progress-row">
+            <span id="progress-label">Scanning…</span>
+            <span id="progress-count">0 / 0</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-file" id="progress-file"></div>
+          <div class="progress-stats">
+            <span>Checked against VirusTotal: <b id="stat-vt">0</b></span>
+            <span>Flagged: <b id="stat-flagged" class="danger-text">0</b></span>
+          </div>
+        </div>
+
+        <div class="card results-card hidden" id="results-card">
+          <h2>Results</h2>
+          <div id="results-summary" class="muted"></div>
+          <div class="results-list" id="results-list"></div>
+        </div>
+      </section>
+
+      <!-- QUARANTINE VIEW -->
+      <section id="view-quarantine" class="view">
+        <header class="view-header">
+          <h1>Quarantine</h1>
+          <p class="muted">Files moved here are disarmed (obfuscated) and cannot run until restored.</p>
+        </header>
+        <div class="card">
+          <div class="quarantine-list" id="quarantine-list"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view">
+        <header class="view-header">
+          <h1>Settings</h1>
+        </header>
+
+        <div class="card">
+          <h2>VirusTotal API key</h2>
+          <p class="muted">Required for hash lookups. Get a free key at virustotal.com (account → API key). Free keys are rate-limited to ~4 lookups/minute, which Guardian paces automatically.</p>
+          <input type="password" id="input-vt-key" placeholder="Paste your VirusTotal API key" class="text-input" />
+          <button id="btn-save-key" class="btn btn-primary">Save Key</button>
+          <div id="key-saved-msg" class="muted hidden">Saved.</div>
+        </div>
+
+        <div class="card">
+          <h2>Scheduled scans</h2>
+          <label class="checkbox-row">
+            <input type="checkbox" id="input-schedule-enabled" />
+            Enable background scheduled scans
+          </label>
+          <div class="field-row">
+            <label>Scan every</label>
+            <input type="number" id="input-schedule-hours" min="1" class="text-input small" />
+            <span>hours</span>
+          </div>
+          <div class="field-row">
+            <label>Folder(s) to scan</label>
+          </div>
+          <div id="schedule-targets-list" class="targets-list"></div>
+          <button id="btn-add-target" class="btn">Add Folder…</button>
+          <button id="btn-save-schedule" class="btn btn-primary">Save Schedule</button>
+          <div id="schedule-saved-msg" class="muted hidden">Saved. Guardian must stay running for scheduled scans to happen.</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
